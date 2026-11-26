@@ -14,7 +14,7 @@ Mọi dữ liệu nằm trên máy bạn. Gói không gửi gì ra ngoài.
 ## Cài (một câu)
 Mở **Claude Code** (dòng lệnh hoặc tab Code trong app Claude) và nói:
 
-> Cài Diệu An từ https://github.com/Songtran-vn/dieu-an — làm theo file CAI-DAT.md trong repo.
+> Cài Diệu An từ <link trang GitHub này> — làm theo file CAI-DAT.md trong repo.
 
 Claude sẽ tự soát mã, chép file, gộp cấu hình, báo chi phí token của lịch 16:00 và hỏi bạn đúng một lần trước khi bật.
 
