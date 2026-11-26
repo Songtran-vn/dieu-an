@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diệu An học gì</title>
+<style>
+:root{
+  --nen:#f6f5f1; --the:#ffffff; --chu:#1c1b19; --phu:#6b6860; --vien:#e4e1d8;
+  --nhan:#1f6f5c; --nhan-nhat:#e3f1ec; --cam:#a5590f; --cam-nhat:#fbeedd;
+  --xam-nhat:#efede7; --do:#9b2c2c; --do-nhat:#f8e5e5;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --nen:#161614; --the:#201f1c; --chu:#ecebe6; --phu:#9c998f; --vien:#34322d;
+  --nhan:#6cc7ad; --nhan-nhat:#1d3a32; --cam:#e5a45c; --cam-nhat:#3a2a17;
+  --xam-nhat:#2a2925; --do:#e58a8a; --do-nhat:#3a1f1f; } }
+:root[data-theme="dark"]{
+  --nen:#161614; --the:#201f1c; --chu:#ecebe6; --phu:#9c998f; --vien:#34322d;
+  --nhan:#6cc7ad; --nhan-nhat:#1d3a32; --cam:#e5a45c; --cam-nhat:#3a2a17;
+  --xam-nhat:#2a2925; --do:#e58a8a; --do-nhat:#3a1f1f; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+.khung{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+header h1{margin:0;font-size:26px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--phu)}
+.so{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.o{background:var(--the);border:1px solid var(--vien);border-radius:12px;padding:12px 14px}
+.o b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.o span{color:var(--phu);font-size:13px}
+.thanh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tab{border:1px solid var(--vien);background:var(--the);color:var(--chu);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.tab[aria-selected="true"]{background:var(--chu);color:var(--nen);border-color:var(--chu)}
+input[type=search]{flex:1;min-width:160px;border:1px solid var(--vien);background:var(--the);color:var(--chu);padding:8px 12px;border-radius:999px;font:inherit}
+.ngay{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.ngay h2{margin:0 0 2px;font-size:17px}
+.ngay .tt{color:var(--phu);font-size:13px;margin-bottom:10px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--phu);margin:14px 0 6px}
+ul{list-style:none;margin:0;padding:0}
+li.l{padding:8px 0;border-top:1px solid var(--vien);display:flex;gap:10px;align-items:flex-start}
+li.l:first-child{border-top:0}
+.nhan{flex:none;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:2px}
+.moi{background:var(--nhan-nhat);color:var(--nhan)}
+.nhac{background:var(--cam-nhat);color:var(--cam)}
+.bo{background:var(--do-nhat);color:var(--do)}
+.cd{background:var(--xam-nhat);color:var(--phu)}
+.ban{background:var(--cam-nhat);color:var(--cam)}
+.tu{background:var(--nhan-nhat);color:var(--nhan)}
+.loc-nhom{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
+.chip{border:1px solid var(--vien);background:transparent;color:var(--phu);padding:4px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.chip[aria-pressed="true"]{border-color:var(--chu);color:var(--chu);font-weight:600}
+.ngay.lo{background:transparent;border-style:dashed}
+.bu{font-size:12px;color:var(--cam);white-space:nowrap}
+.diem{flex:none;font-size:12px;font-weight:700;min-width:44px;text-align:center;padding:2px 6px;border-radius:6px;margin-top:2px;
+  font-variant-numeric:tabular-nums;background:var(--xam-nhat);color:var(--phu)}
+.diem.cao{background:var(--do-nhat);color:var(--do)}
+.diem.vua{background:var(--cam-nhat);color:var(--cam)}
+.td-cot{flex:none;width:92px;font-size:12px;color:var(--phu);margin-top:3px;white-space:nowrap}
+.kz-luoi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kz{border:1px solid var(--vien);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.kz p{margin:0;font-size:14px}
+.kz-dau{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kz-ma{margin-left:auto;font-size:12px;color:var(--phu);font-variant-numeric:tabular-nums}
+.kz-tieu{margin:0;font-size:16px;text-transform:none;letter-spacing:0;color:var(--chu)}
+.kz-cs{color:var(--phu);font-size:13px}
+.kz-giao{width:100%;background:var(--xam-nhat);color:var(--chu);border:1px solid var(--vien);border-radius:8px;padding:8px;font-family:inherit;font-size:13px;line-height:1.45;resize:vertical}
+.kz-chep{align-self:flex-start}
+.kz-bao{font-size:13px;color:var(--nhan)}
+@media (max-width:620px){.kz-luoi{grid-template-columns:1fr}}
+.cac-nhan{display:flex;flex-direction:column;gap:4px;flex:none;align-items:flex-start}
+.lan{flex:none;margin-left:auto;color:var(--phu);font-size:12px;white-space:nowrap;margin-top:3px;font-variant-numeric:tabular-nums}
+code{background:var(--xam-nhat);padding:0 4px;border-radius:4px;font-size:.92em}
+details{background:var(--the);border:1px solid var(--vien);border-radius:12px;margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--phu)} details[open] summary::after{content:"–"}
+details ul{padding-bottom:10px}
+.nk{font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:8px 0;border-top:1px solid var(--vien);color:var(--phu);overflow-wrap:anywhere}
+.trong{color:var(--phu);padding:24px;text-align:center}
+.goi-y{background:var(--cam-nhat);color:var(--cam);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+[hidden]{display:none!important}
+@media (max-width:620px){.so{grid-template-columns:repeat(2,1fr)} li.l{flex-wrap:wrap} .lan{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="khung">
+  <header>
+    <h1>Diệu An học được gì</h1>
+    <p id="cap-nhat"></p>
+  </header>
+  <div class="so" id="so"></div>
+  <div class="thanh" role="tablist">
+    <button class="tab" role="tab" data-tab="ngay" aria-selected="true">Theo ngày</button>
+    <button class="tab" role="tab" data-tab="kaizen" aria-selected="false">Kaizen</button>
+    <button class="tab" role="tab" data-tab="loi" aria-selected="false">Luật chung</button>
+    <button class="tab" role="tab" data-tab="chude" aria-selected="false">Theo chủ đề</button>
+    <button class="tab" role="tab" data-tab="nhatky" aria-selected="false">Nhật ký chạy</button>
+    <input type="search" id="tim" placeholder="Tìm bài học…">
+  </div>
+  <div class="loc-nhom" role="group" aria-label="Lọc theo mức ảnh hưởng">
+    <button class="chip muc" data-muc="cao" aria-pressed="false">🔴 Cao (9–10)</button>
+    <button class="chip muc" data-muc="vua" aria-pressed="false">🟠 Vừa (7–8)</button>
+    <button class="chip muc" data-muc="thap" aria-pressed="false">⚪ Thấp (≤6)</button>
+    <button class="chip muc" data-muc="" aria-pressed="true">Mọi mức</button>
+  </div>
+  <div class="loc-nhom" role="group" aria-label="Lọc theo nhóm bài học">
+    <button class="chip" data-loai="" aria-pressed="true">Tất cả</button>
+    <button class="chip" data-loai="ban-chinh" aria-pressed="false">Bạn yêu cầu đổi cách làm</button>
+    <button class="chip" data-loai="tu-hoc" aria-pressed="false">Claude tự học</button>
+    <button class="chip" data-loai="chua-ro" aria-pressed="false">Chưa phân nhóm</button>
+  </div>
+  <div class="loc-nhom" role="group" aria-label="Lọc theo kiểu tư duy">
+    <button class="chip td" data-td="" aria-pressed="true">Mọi kiểu tư duy</button>
+    <button class="chip td" data-td="nhanh" aria-pressed="false">Làm nhanh hơn</button>
+    <button class="chip td" data-td="tiet-kiem" aria-pressed="false">Tiết kiệm hạn mức</button>
+    <button class="chip td" data-td="khong-sai" aria-pressed="false">Không bị sai</button>
+  </div>
+  <section id="ngay"></section>
+  <section id="kaizen" hidden></section>
+  <section id="loi" hidden></section>
+  <section id="chude" hidden></section>
+  <section id="nhatky" hidden></section>
+</div>
+<script>
+let D = /*DU_LIEU*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const ngayVN = n => { const [y,m,d] = n.split("-"); return `${d}/${m}/${y}`; };
+const tenCD = n => n === "lõi" ? "Luật chung" : ((D.chu_de.find(c => c.ten === n) || {}).tieu_de || n);
+
+const TEN_LOAI = { "ban-chinh": ["Bạn yêu cầu", "ban"], "tu-hoc": ["Claude tự học", "tu"] };
+const TEN_TD = { "nhanh": "⚡ Nhanh hơn", "tiet-kiem": "◔ Tiết kiệm", "khong-sai": "✓ Không sai" };
+const mucCua = d => d >= 9 ? "cao" : d >= 7 ? "vua" : "thap";  // chưa chấm (0) tính vào Thấp
+function dong(r, nhan, lop, them = "") {
+  const l = TEN_LOAI[r.loai];
+  const d = r.diem || 0;
+  const muc = mucCua(d);
+  const o = d ? `<span class="diem ${muc === "thap" ? "" : muc}" title="Mức ảnh hưởng ${d}/10">${d}/10</span>` : `<span class="diem" title="Chưa chấm điểm">–</span>`;
+  const td = `<span class="td-cot">${TEN_TD[r.tu_duy] || "–"}</span>`;
+  return `<li class="l" data-muc="${muc}" data-loai="${esc(r.loai || "chua-ro")}" data-td="${esc(r.tu_duy || "")}" data-tim="${esc((r.t + " " + (r.nhom||"") + " " + (r.nguon||"")).toLowerCase())}">
+    ${o}${td}<span class="cac-nhan">${l ? `<span class="nhan ${l[1]}">${l[0]}</span>` : ""}${nhan ? `<span class="nhan ${lop}">${esc(nhan)}</span>` : ""}</span>
+    <span>${md(r.t)}</span><span class="lan">${them}</span></li>`;
+}
+
+function veSo() {
+  const tatCa = D.loi.concat(...D.chu_de.map(c => c.luat));
+  const dem = l => tatCa.filter(r => r.loai === l).length;
+  const o = [
+    [D.loi.length, "luật chung (nạp vào mọi chat)"],
+    [tatCa.length - D.loi.length, "bài học theo chủ đề"],
+    [dem("ban-chinh"), "do bạn yêu cầu đổi cách làm"],
+    [dem("tu-hoc"), "do Claude tự học khi làm"],
+  ];
+  $("#so").innerHTML = o.map(([b, s]) => `<div class="o"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#cap-nhat").textContent = `Cập nhật lúc ${D.cap_nhat} · Diệu An tự chạy 16:00 mỗi ngày`;
+}
+
+function veNgay() {
+  if (!D.theo_ngay.length) { $("#ngay").innerHTML = `<div class="trong">Chưa có dữ liệu.</div>`; return; }
+  $("#ngay").innerHTML = D.theo_ngay.map(n => {
+    const nhom = (ds, tieu, nhan, lop, f) => ds.length ? `<h3>${tieu} (${ds.length})</h3><ul>${ds.map(r => dong(r, nhan || tenCD(r.nguon), lop, f(r))).join("")}</ul>` : "";
+    const tong = n.moi.length + n.nhac.length + n.bo.length;
+    const bu = r => r.luc_hoc && r.luc_hoc !== n.ngay ? ` <span class="bu">học bù ${ngayVN(r.luc_hoc).slice(0,5)}</span>` : "";
+    const cacBu = [...new Set(n.moi.concat(n.nhac).map(r => r.luc_hoc).filter(x => x && x !== n.ngay))];
+    let tt;
+    if (n.dung_nen) tt = `Lần dựng nền: học từ toàn bộ lịch sử chat trước đó · ${n.moi.length} bài học`;
+    else if (!n.chay && tong) tt = `Lịch không chạy hôm nay · đã học bù ngày ${cacBu.map(x => ngayVN(x).slice(0,5)).join(", ")} · +${n.moi.length} mới · ${n.nhac.length} nhắc lại`;
+    else if (!n.chay) tt = n.ngay === D.theo_ngay[0].ngay ? "Chưa tới lượt chạy hoặc chưa chạy hôm nay · nếu lỡ sẽ học bù ở lần chạy sau"
+      : "Lịch không chạy · không có bài học mới từ các đoạn chat ngày này";
+    else tt = tong ? `+${n.moi.length} mới · ${n.nhac.length} được nhắc lại · ${n.bo.length} bỏ/chuyển` : "Đã chạy · không có gì mới";
+    const moi = n.dung_nen
+      ? `<ul>${n.moi.map(r => dong(r, tenCD(r.nguon), r.nguon === "lõi" ? "moi" : "cd", r.lan > 1 ? `×${r.lan}` : "")).join("")}</ul>`
+      : nhom(n.moi, "Học mới", "", "moi", r => (r.lan > 1 ? `×${r.lan}` : "") + bu(r));
+    return `<article class="ngay${n.chay ? "" : " lo"}"><h2>${ngayVN(n.ngay)}</h2><div class="tt">${tt}</div>${moi}
+      ${nhom(n.nhac, "Lặp lại, được củng cố", "", "nhac", r => `×${r.truoc} → ×${r.lan}` + bu(r))}
+      ${nhom(n.bo, "Bỏ hoặc chuyển chỗ", "", "bo", () => "")}</article>`;
+  }).join("");
+}
+
+function veLoi() {
+  const nhom = {};
+  D.loi.forEach(r => (nhom[r.nhom] ||= []).push(r));
+  Object.values(nhom).forEach(ds => ds.sort((a, b) => (b.diem || 0) - (a.diem || 0)));
+  $("#loi").innerHTML = `<div class="goi-y">Đây là phần mọi đoạn chat Claude đều nạp sẵn trước khi làm việc.</div>` +
+    Object.entries(nhom).map(([t, ds]) => `<details open><summary>${esc(t)} <span style="font-weight:400;color:var(--phu)">${ds.length}</span></summary><ul>
+      ${ds.map(r => dong(r, "", "", (r.lan > 1 ? `×${r.lan}` : "") + (r.ngay ? ` · ${ngayVN(r.ngay)}` : ""))).join("")}</ul></details>`).join("");
+}
+
+function veChuDe() {
+  $("#chude").innerHTML = `<div class="goi-y">Claude chỉ đọc chủ đề khi việc đang làm đúng chủ đề đó, để đỡ tốn token.</div>` +
+    D.chu_de.map(c => `<details><summary>${esc(c.tieu_de)} <span style="font-weight:400;color:var(--phu)">${c.luat.length}</span></summary><ul>
+      ${c.luat.map(r => dong(r, "", "", (r.lan > 1 ? `×${r.lan}` : "") + (r.ngay ? ` · ${ngayVN(r.ngay)}` : ""))).join("")}</ul></details>`).join("");
+}
+
+function veNhatKy() {
+  $("#nhatky").innerHTML = D.nhat_ky.length ? `<div class="ngay">${D.nhat_ky.map(l => `<div class="nk">${esc(l)}</div>`).join("")}</div>`
+    : `<div class="trong">Chưa có lần chạy nào.</div>`;
+}
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["ngay","kaizen","loi","chude","nhatky"].forEach(id => $("#" + id).hidden = id !== b.dataset.tab);
+  document.querySelectorAll(".loc-nhom").forEach(x => x.hidden = b.dataset.tab === "kaizen" || b.dataset.tab === "nhatky");
+  try { localStorage.setItem("dieuan-tab", b.dataset.tab); } catch (e) {}
+  loc();
+});
+
+let locLoai = "", locTD = "", locMuc = "";
+document.querySelectorAll(".chip:not(.td):not(.muc)").forEach(b => b.onclick = () => {
+  locLoai = b.dataset.loai;
+  document.querySelectorAll(".chip:not(.td):not(.muc)").forEach(x => x.setAttribute("aria-pressed", x === b));
+  loc();
+});
+function chonMuc(m) {
+  const b = document.querySelector(`.chip.muc[data-muc="${m}"]`) || document.querySelector('.chip.muc[data-muc=""]');
+  locMuc = b.dataset.muc;
+  document.querySelectorAll(".chip.muc").forEach(x => x.setAttribute("aria-pressed", x === b));
+  try { localStorage.setItem("dieuan-muc", locMuc); } catch (e) {}
+  loc();
+}
+document.querySelectorAll(".chip.muc").forEach(b => b.onclick = () => chonMuc(b.dataset.muc));
+function demMuc() {
+  const tatCa = D.loi.concat(...D.chu_de.map(c => c.luat));
+  const n = { cao: 0, vua: 0, thap: 0 };
+  tatCa.forEach(r => n[mucCua(r.diem || 0)]++);
+  document.querySelectorAll(".chip.muc").forEach(b => {
+    const m = b.dataset.muc;
+    if (!b.dataset.goc) b.dataset.goc = b.textContent;
+    b.textContent = m ? `${b.dataset.goc} · ${n[m]}` : `${b.dataset.goc} · ${tatCa.length}`;
+  });
+}
+document.querySelectorAll(".chip.td").forEach(b => b.onclick = () => {
+  locTD = b.dataset.td;
+  document.querySelectorAll(".chip.td").forEach(x => x.setAttribute("aria-pressed", x === b));
+  loc();
+});
+function loc() {
+  const q = $("#tim").value.trim().toLowerCase();
+  document.querySelectorAll("li.l").forEach(li => li.hidden = (q && !li.dataset.tim.includes(q))
+    || (locLoai && li.dataset.loai !== locLoai) || (locTD && li.dataset.td !== locTD) || (locMuc && li.dataset.muc !== locMuc));
+  const dangLoc = !!(q || locLoai || locTD || locMuc);
+  if (dangLoc) document.querySelectorAll("details").forEach(d => d.open = !!d.querySelector("li.l:not([hidden])"));
+  // Ẩn tiêu đề nhóm / ngày không còn dòng nào khi đang lọc, để thấy ngay việc quan trọng
+  document.querySelectorAll("#ngay h3").forEach(h => { const ul = h.nextElementSibling; h.hidden = dangLoc && !!ul && !ul.querySelector("li.l:not([hidden])"); });
+  document.querySelectorAll("#ngay article.ngay").forEach(a => a.hidden = dangLoc && !a.querySelector("li.l:not([hidden])"));
+  document.querySelectorAll("#loi details, #chude details").forEach(d => d.hidden = dangLoc && !d.querySelector("li.l:not([hidden])"));
+}
+$("#tim").oninput = loc;
+
+const TEN_MAT = { "giao việc": "Cách giao việc", "hệ thống": "Hệ thống vận hành", "token": "Token & hạn mức", "phương án": "Chọn phương án" };
+function veKaizen() {
+  const ds = D.kaizen || [];
+  if (!ds.length) { $("#kaizen").innerHTML = `<div class="trong">Chưa có đề xuất Kaizen. Mỗi ngày Diệu An đề xuất 2 ý cải tiến; thấy ổn thì bấm "Sao chép câu giao" rồi dán vào một chat mới.</div>`; return; }
+  $("#kaizen").innerHTML = `<div class="goi-y">Mỗi ngày 2 ý cải tiến. Thấy ổn thì bấm <b>Sao chép câu giao</b> rồi dán vào một chat mới để triển khai.</div>` +
+    ds.map(k => `<article class="ngay"><h2>${ngayVN(k.ngay)}</h2><div class="kz-luoi">${(k.y || []).map(y => `
+      <div class="kz">
+        <div class="kz-dau"><span class="nhan cd">${esc(TEN_MAT[y.mat] || y.mat || "")}</span><span class="td-cot">${TEN_TD[{"nhanh":"nhanh","tiết kiệm":"tiet-kiem","không sai":"khong-sai"}[y.tu_duy]] || ""}</span><span class="kz-ma">${esc(y.ma || "")}</span></div>
+        <h3 class="kz-tieu">${esc(y.tieu_de || "")}</h3>
+        <p><b>Thấy gì:</b> ${md(y.thay_gi || "")}</p>
+        <p><b>Đề xuất:</b> ${md(y.de_xuat || "")}</p>
+        <p><b>Lợi ích:</b> ${md(y.loi_ich || "")} <span class="kz-cs">· công sức ${esc(y.cong_suc || "?")}</span></p>
+        <textarea class="kz-giao" readonly rows="3" aria-label="Câu giao việc">${esc(y.giao_tam_minh || "")}</textarea>
+        <button class="tab kz-chep" type="button">Sao chép câu giao</button><span class="kz-bao" role="status"></span>
+      </div>`).join("")}</div></article>`).join("");
+  document.querySelectorAll(".kz-chep").forEach(b => b.onclick = () => {
+    const o = b.previousElementSibling, bao = b.nextElementSibling;
+    const xong = () => { bao.textContent = " Đã sao chép. Dán vào một chat mới là xong."; };
+    const thay = () => { o.focus(); o.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} bao.textContent = ok ? " Đã sao chép." : " Đã chọn sẵn, bấm Ctrl+C."; };
+    try { navigator.clipboard.writeText(o.value).then(xong, thay); } catch (e) { thay(); }
+  });
+}
+function veTatCa() { veSo(); veNgay(); veKaizen(); veLoi(); veChuDe(); veNhatKy(); demMuc(); loc(); }
+try { locMuc = localStorage.getItem("dieuan-muc") || ""; } catch (e) {}
+document.querySelectorAll(".chip.muc").forEach(x => x.setAttribute("aria-pressed", x.dataset.muc === locMuc));
+veTatCa();
+
+// Tren claude.ai: doc ban moi nhat tu kho du lieu (Dieu An day len luc 16:00), khong can dang lai trang.
+(async () => {
+  if (!window.claude || !claude.use) return;
+  const db = await claude.use("db");
+  if (!db) return;
+  const ghiChu = t => { $("#cap-nhat").textContent = `Cập nhật lúc ${D.cap_nhat} · Diệu An tự chạy 16:00 mỗi ngày${t ? " · " + t : ""}`; };
+  const hen = setTimeout(() => ghiChu("chưa lấy được bản mới, đang hiện bản lúc đăng trang"), 10000);
+  db.doc("bang/hien-tai").onSnapshot(snap => {
+    if (!snap.fromCache) clearTimeout(hen);
+    const v = snap.exists ? snap.data() : null;
+    if (!v || typeof v.du_lieu !== "string") return;
+    try { const moi = JSON.parse(v.du_lieu); if (moi && moi.loi) { D = moi; veTatCa(); } } catch (e) {}
+  }, () => { clearTimeout(hen); ghiChu("chưa lấy được bản mới, đang hiện bản lúc đăng trang"); });
+})();
+
+try { const t = localStorage.getItem("dieuan-tab"); if (t) document.querySelector(`.tab[data-tab="${t}"]`)?.click(); } catch (e) {}
+</script>
+</body>
+</html>
