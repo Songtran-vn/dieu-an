@@ -26,6 +26,7 @@
 - Chọn mô hình theo `~/.claude/dieu-an/chon-mo-hinh.md`: agent con luôn ghi model (tìm/đọc → haiku, làm/viết → sonnet, suy luận sâu → opus); sửa 1 lỗi 2 lần chưa xong → lên opus. (vì sai mô hình vừa phí vừa lỗi) [×1, 2026-11-26, tự học, tiết kiệm, 9/10]
 - Giao agent con thì dặn trả về tóm tắt ngắn (dưới ~300 chữ, chỉ kết luận + đường dẫn). (vì đỡ ngữ cảnh) [×1, 2026-11-26, tự học, tiết kiệm, 8/10]
 - Dữ liệu lớn hay lặp lại (log, bảng, nhiều file) thì viết script lọc trả về phần cần thay vì đọc thô; lưu script để dùng lại. (vì rẻ hơn nhiều lần) [×1, 2026-11-26, tự học, tiết kiệm, 8/10]
+- Việc chạm nhiều file (đóng gói, chuyển đổi, lọc, chép hàng loạt): đầu vào là bản mô tả ngắn; đọc/lọc/ghi file để script làm ngoài chat, chat chỉ nhận 1–2 dòng kết quả; không nạp nội dung file nguồn vào chat. (vì đọc từng file vào chat có thể tốn hàng triệu token) [×1, 2026-11-26, bạn chỉnh, tiết kiệm, 9/10]
 - Trước khi cài công cụ mới, tìm skill đã có; tải thứ >300 MB phải hỏi trước (tên, nguồn, dung lượng). (vì tốn máy và thời gian) [×1, 2026-11-26, bạn chỉnh, tiết kiệm, 8/10]
 
 ## Làm việc tự động
